@@ -1,0 +1,53 @@
+{
+  "name": "magnetic-links-gsap",
+  "version": "0.1.0",
+  "description": "A cool, configurable magnetic-pull hover effect for links, buttons, and nav items — built on GSAP.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "gsap",
+    "animation",
+    "magnetic",
+    "hover",
+    "links",
+    "button",
+    "cursor",
+    "interaction"
+  ],
+  "peerDependencies": {
+    "gsap": "^3.12.0"
+  },
+  "devDependencies": {
+    "gsap": "^3.15.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hunterrei/magnetic-links-gsap.git"
+  },
+  "homepage": "https://github.com/hunterrei/magnetic-links-gsap#readme",
+  "bugs": {
+    "url": "https://github.com/hunterrei/magnetic-links-gsap/issues"
+  },
+  "author": "Hunter Reilly",
+  "license": "MIT"
+}

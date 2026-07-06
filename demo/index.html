@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Magnetic Links — Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #0b0b0d;
+    color: #f2f2f0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  }
+  .wrap {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5rem;
+    padding: 4rem 2rem;
+  }
+  h1 {
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    opacity: 0.5;
+    margin: 0 0 1rem;
+    text-align: center;
+  }
+  nav {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .magnetic {
+    display: inline-block;
+    padding: 0.4rem 0.2rem;
+    font-size: clamp(1.4rem, 4vw, 2.6rem);
+    font-weight: 600;
+    color: #f2f2f0;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .magnetic-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.1rem 2.4rem;
+    border-radius: 999px;
+    background: #f2f2f0;
+    color: #0b0b0d;
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .section-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.4;
+    margin-bottom: 1.2rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <h1>Hover the links below</h1>
+      <p class="section-label">Element-bound magnetic pull</p>
+      <nav>
+        <a href="#" class="magnetic">Work</a>
+        <a href="#" class="magnetic">About</a>
+        <a href="#" class="magnetic">Contact</a>
+      </nav>
+    </div>
+
+    <div>
+      <p class="section-label">Radius-based magnetic button (activates before you touch it)</p>
+      <button class="magnetic-btn" id="cta">Let's talk →</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+    { "imports": { "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js" } }
+  </script>
+  <script type="module">
+    import { createMagneticLinks } from '../dist/index.js';
+
+    // Nav links: pulls only while directly over the element, subtle tilt for flair.
+    createMagneticLinks('.magnetic', {
+      strength: 0.35,
+      innerStrength: 0.6,
+      tilt: 8,
+    });
+
+    // CTA button: activates within a 90px radius, plus a gentle scale bump.
+    createMagneticLinks('#cta', {
+      strength: 0.5,
+      innerStrength: 0.3,
+      radius: 90,
+      hoverScale: 1.06,
+    });
+  </script>
+</body>
+</html>
