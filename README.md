@@ -1,8 +1,15 @@
 # magnetic-links-gsap
 
+[![npm version](https://img.shields.io/npm/v/magnetic-links-gsap.svg)](https://www.npmjs.com/package/magnetic-links-gsap)
+[![license](https://img.shields.io/npm/l/magnetic-links-gsap.svg)](./LICENSE)
+
 A configurable magnetic-pull hover effect for links, buttons, and nav items — built on [GSAP](https://gsap.com).
 
 Two layers move independently: the element itself pulls toward the cursor, and the content inside it pulls *slightly more*, creating the parallax feel used on a lot of high-end agency sites.
+
+<!-- Add a demo GIF here — drag the file into a GitHub issue comment, copy the generated URL, and drop it in below.
+![magnetic-links-gsap demo](URL_HERE)
+-->
 
 ## Install
 
@@ -59,35 +66,21 @@ instance.destroy();
 
 ## Demo
 
-Open `demo/index.html` after running `npm run build` to see it live — one example using direct-hover activation, one using radius-based activation with a scale bump.
+```bash
+npm install
+npm run build
+```
 
-## Publishing
+Then open `demo/index.html` — one example uses direct-hover activation, the other uses radius-based activation with a scale bump.
 
-**GitHub** (so people can find it, star it, file issues, contribute):
-1. Create a new repo on GitHub, then from this folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/hunterrei/magnetic-links-gsap.git
-   git push -u origin main
-   ```
-2. Replace `hunterrei` in `package.json` with your actual GitHub username.
-3. Add repo topics on GitHub (Settings → General → Topics) like `gsap`, `animation`, `hover-effect` — this is how people find it via search/browsing.
+## Development
 
-**npm** (so people can `npm install` it):
-1. Update the `name` in `package.json` if `magnetic-links-gsap` is taken (check with `npm view magnetic-links-gsap`).
-2. `npm login`
-3. `npm run build`
-4. `npm publish --access public`
+```bash
+npm install
+npm run build   # builds ESM + CJS bundles with type declarations via tsup
+```
 
-**Automated publishing (recommended):** `.github/workflows/publish.yml` is already set up to publish to npm automatically whenever you push a version tag (`git tag v0.1.1 && git push --tags`). It needs an `NPM_TOKEN` secret:
-1. Generate an npm access token: npmjs.com → your avatar → Access Tokens → Generate New Token → "Automation" type.
-2. On GitHub: repo → Settings → Secrets and variables → Actions → New repository secret → name it `NPM_TOKEN`, paste the token.
-3. From then on, bump the version in `package.json`, commit, tag it, push the tag — CI builds and publishes for you. No more manual `npm publish`.
-
-There's also a `.github/workflows/ci.yml` that builds the package on every push/PR to `main`, so a broken build gets caught before you ever tag a release.
+Written in TypeScript. CI builds the package on every push and pull request to `main`, so a broken build is caught before release. Publishing is automated — pushing a version tag builds and publishes to npm via GitHub Actions.
 
 ## License
 
