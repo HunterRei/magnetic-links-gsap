@@ -1,6 +1,6 @@
 {
   "name": "magnetic-links-gsap",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A cool, configurable magnetic-pull hover effect for links, buttons, and nav items — built on GSAP.",
   "type": "module",
   "main": "./dist/index.cjs",
